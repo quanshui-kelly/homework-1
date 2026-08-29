@@ -8,7 +8,7 @@ import nltk
 student_name = "Xinyuan Quan"
 
 # This is where your grade report will be sent.
-student_email = "quanshui@seas.upenn.edu" 
+student_email = "quanshui@seas.upenn.edu"
 
 ############################################################
 # Section 1: Python Concepts
@@ -52,6 +52,7 @@ def concatenate(seqs):
 def transpose(matrix):
     return [[matrix[i][j] for i in range(len(matrix))] for j in range(len(matrix[0]))]
 
+
 ############################################################
 # Section 3: Sequence Slicing
 ############################################################
@@ -68,6 +69,7 @@ def all_but_last(seq):
 def every_other(seq):
     return seq[::2]
 
+
 ############################################################
 # Section 4: Combinatorial Algorithms
 ############################################################
@@ -77,14 +79,17 @@ def prefixes(seq):
     for i in range(len(seq) + 1):
         yield seq[:i]
 
+
 def suffixes(seq):
     for i in range(len(seq) + 1):
         yield seq[i:]
+
 
 def slices(seq):
     for i in range(len(seq)):
         for j in range(i + 1, len(seq) + 1):
             yield seq[i:j]
+
 
 ############################################################
 # Section 5: Text Processing
@@ -101,15 +106,23 @@ def no_vowels(text):
 
 def digits_to_words(text):
     dictionary = {
-        '0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four',
-        '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine'
+        "0": "zero",
+        "1": "one",
+        "2": "two",
+        "3": "three",
+        "4": "four",
+        "5": "five",
+        "6": "six",
+        "7": "seven",
+        "8": "eight",
+        "9": "nine",
     }
     words = [dictionary[char] for char in text if char.isdigit()]
     return " ".join(words)
 
 
 def to_mixed_case(name):
-    list = name.split('_')
+    list = name.split("_")
     list = [part for part in list if part]
 
     if len(list) == 0:
@@ -121,6 +134,7 @@ def to_mixed_case(name):
         result += part.capitalize()
 
     return result
+
 
 ############################################################
 # Section 6: Polynomials
@@ -139,7 +153,7 @@ class Polynomial(object):
         result = []
         for a, b in self.polynomial:
             result.append((-a, b))
-        return Polynomial(result)    
+        return Polynomial(result)
 
     def __add__(self, other):
         return Polynomial(self.polynomial + other.polynomial)
@@ -152,8 +166,8 @@ class Polynomial(object):
 
         for a, b in self.polynomial:
             for c, d in other.polynomial:
-                coefficient = a * b
-                power = c + d
+                coefficient = a * c
+                power = b + d
                 result.append((coefficient, power))
 
         return Polynomial(result)
@@ -162,7 +176,7 @@ class Polynomial(object):
         total = 0
 
         for coefficient, power in self.polynomial:
-            total += coefficient * (x ** power)
+            total += coefficient * (x**power)
 
         return total
 
@@ -195,7 +209,7 @@ class Polynomial(object):
             # first, work with the power
             if power == 0:
                 term = str(abs(coefficient))
-            
+
             elif power == 1:
                 if abs(coefficient) == 1:
                     term = "x"
@@ -226,13 +240,15 @@ class Polynomial(object):
             else:
                 result += " " + sign + " " + term
 
-        return result    
+        return result
+
 
 ############################################################
 # Section 7: Python Packages
 ############################################################
 
 import numpy as np
+
 
 def sort_array(list_of_matrices):
     arrays = []
@@ -249,17 +265,19 @@ def sort_array(list_of_matrices):
 
 
 import nltk
-nltk.download('stopwords')
-nltk.download('punkt')
-nltk.download('punkt_tab')
-nltk.download('averaged_perceptron_tagger')
-nltk.download('averaged_perceptron_tagger_eng')
+
+nltk.download("stopwords")
+nltk.download("punkt")
+nltk.download("punkt_tab")
+nltk.download("averaged_perceptron_tagger")
+nltk.download("averaged_perceptron_tagger_eng")
+
 
 def POS_tag(sentence):
 
     sentence = sentence.lower()
     tokens = nltk.word_tokenize(sentence)
-    stop_words = nltk.corpus.stopwords.words('english')
+    stop_words = nltk.corpus.stopwords.words("english")
 
     words = []
     for word in tokens:
@@ -267,6 +285,7 @@ def POS_tag(sentence):
             words.append(word)
 
     return nltk.pos_tag(words)
+
 
 ############################################################
 # Section 8: Feedback
