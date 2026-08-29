@@ -1,4 +1,4 @@
-import numpy
+import numpy as np
 import nltk
 
 ############################################################
@@ -15,25 +15,29 @@ student_email = "quanshui@seas.upenn.edu"
 ############################################################
 
 python_concepts_question_1 = """
-Python is strongly typed: 
+Python is strongly typed:
 operations between incompatible types raise an error.
 Example: '1' + 1 raises TypeError.
 
-Python is dynamically typed: 
-variables are not bound to a fixed type; they can reference objects of any type at runtime.
+Python is dynamically typed:
+variables are not bound to a fixed type; 
+they can reference objects of any type at runtime.
 Example: x = 5 (int); later x = "hello" (str) is valid.
 """
 
 python_concepts_question_2 = """
-The problem is that lists are mutable and unhashable, so they cannot be used as dictionary keys.
+The problem is that lists are mutable and unhashable,
+so they cannot be used as dictionary keys.
 Solution: use tuples, because tuples are immutable and hashable.
 eg: points_to_names = {(0, 0): "home", (1, 2): "school", (-1, 1): "market"}
 """
 
 python_concepts_question_3 = """
 concatenate2 is much faster for large inputs.
-Reason: concatenate1 uses += in a loop, which creates a new string object at each iteration.
-The join() method first calculates the total length, allocates memory once, and copies all characters.
+Reason: concatenate1 uses += in a loop,
+which creates a new string object at each iteration.
+The join() method first calculates the total length, allocates memory once,
+and copies all characters.
 """
 
 ############################################################
@@ -142,7 +146,6 @@ def to_mixed_case(name):
 
 
 class Polynomial(object):
-
     def __init__(self, polynomial):
         self.polynomial = tuple(polynomial)
 
@@ -247,8 +250,6 @@ class Polynomial(object):
 # Section 7: Python Packages
 ############################################################
 
-import numpy as np
-
 
 def sort_array(list_of_matrices):
     arrays = []
@@ -263,8 +264,6 @@ def sort_array(list_of_matrices):
 
     return result.astype(int)
 
-
-import nltk
 
 nltk.download("stopwords")
 nltk.download("punkt")
@@ -302,5 +301,6 @@ Many questions require handling of many edge cases
 """
 
 feedback_question_3 = """
-The problems are very comprehensive and based on basic understanding. All is good.
+The problems are very comprehensive and
+based on basic understanding. All is good.
 """
