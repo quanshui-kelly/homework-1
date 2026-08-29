@@ -20,7 +20,7 @@ operations between incompatible types raise an error.
 Example: '1' + 1 raises TypeError.
 
 Python is dynamically typed:
-variables are not bound to a fixed type; 
+variables are not bound to a fixed type;
 they can reference objects of any type at runtime.
 Example: x = 5 (int); later x = "hello" (str) is valid.
 """
